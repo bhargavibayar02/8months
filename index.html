@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 Months of Love 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#ff5f9e;
+  --glass:rgba(255,255,255,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* Floating Flowers (Tulips + Pink Blossoms) */
+.flower {
+  position: fixed;
+  font-size: 2rem;
+  animation: floatFlower 15s linear infinite;
+  opacity: 0.9;
+}
+.flower:nth-child(1){ left: 5%; animation-delay: 0s; font-size:2rem; }
+.flower:nth-child(2){ left: 15%; animation-delay: 2s; font-size:2.5rem; }
+.flower:nth-child(3){ left: 25%; animation-delay: 4s; font-size:1.8rem; }
+.flower:nth-child(4){ left: 35%; animation-delay: 6s; font-size:2.2rem; }
+.flower:nth-child(5){ left: 45%; animation-delay: 8s; font-size:2.7rem; }
+.flower:nth-child(6){ left: 55%; animation-delay: 10s; font-size:2rem; }
+.flower:nth-child(7){ left: 65%; animation-delay: 12s; font-size:2.4rem; }
+.flower:nth-child(8){ left: 75%; animation-delay: 14s; font-size:2rem; }
+.flower:nth-child(9){ left: 85%; animation-delay: 16s; font-size:2.6rem; }
+.flower:nth-child(10){ left: 95%; animation-delay: 18s; font-size:2rem; }
+
+@keyframes floatFlower {
+  from { top: 100%; transform: rotate(0deg); }
+  to   { top: -10%; transform: rotate(360deg); }
+}
+
+section{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  text-align:center;
+}
+
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:38px 26px;
+  max-width:420px;
+  width:100%;
+  box-shadow:0 30px 70px rgba(0,0,0,.25);
+  animation:fadeUp 1s ease;
+}
+
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:2.2rem}
+h2{font-size:1.8rem}
+
+p{margin-top:12px;font-size:1rem}
+
+button{
+  margin-top:22px;
+  padding:14px 36px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:var(--primary);
+  font-size:1rem;
+  cursor:pointer;
+}
+button:hover{transform:scale(1.08)}
+
+input{
+  width:100%;
+  margin-top:16px;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  text-align:center;
+}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:20px;
+}
+.gallery div{text-align:center;}
+.gallery img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:18px;
+  cursor:pointer;
+}
+.gallery p{margin-top:6px;font-size:0.9rem;}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* LIGHTBOX */
+#lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  overflow:hidden;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
+  transition:transform .3s;
+}
+#lightbox span{
+  position:absolute;
+  top:20px;
+  font-size:2.4rem;
+  color:#fff;
+  cursor:pointer;
+}
+#prev{left:20px}
+#next{right:20px}
+#close{top:20px;right:25px}
+
+/* Fireworks Canvas */
+#fireworks {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 998;
+}
+
+/* Love Message Animation */
+.love-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: popIn 0.6s forwards;
+}
+@keyframes popIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Flowers -->
+<div class="flower">🌷</div>
+<div class="flower">🌸</div>
+<div class="flower">🌷</div>
+<div class="flower">🌸</div>
+<div class="flower">🌷</div>
+<div class="flower">🌸</div>
+<div class="flower">🌷</div>
+<div class="flower">🌸</div>
+<div class="flower">🌷</div>
+<div class="flower">🌸</div>
+
+<!-- Fireworks Canvas -->
+<canvas id="fireworks"></canvas>
+
+<!-- DISCLAIMER -->
+<section id="disclaimer" style="display:flex">
+  <div class="card">
+    <h1>⚠ Love Disclaimer</h1>
+    <p>Too much love inside. Proceed carefully 🌷</p>
+    <button onclick="go('music')">I Understand</button>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="card">
+    <h2>🎶 Background Music</h2>
+    <button onclick="startMusic(true)">Yes</button>
+    <button onclick="startMusic(false)">No</button>
+  </div>
+</section>
+
+<!-- PASSWORD -->
+<section id="lock">
+  <div class="card">
+    <h2>Accessible Only for you 💖</h2>
+    <p>Enter your password</p>
+    <p>(the day when everything started ex:01012025)</p>
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="unlock()">Unlock</button>
+    <p id="err"></p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<section id="s2">
+  <div class="card">
+    <h1>Happy 8 Months ❤️</h1>
+    <p>Arjun & Bhargavi</p>
+    <button onclick="go('s3')">Our Journey</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="s3">
+  <div class="card">
+    <h2>8 Months 📸</h2>
+    <div class="gallery">
+      <div><img src="images/month1.jpg" onclick="openLightbox(0)"><p>Month 1 🌷</p></div>
+      <div><img src="images/month2.jpg" onclick="openLightbox(1)"><p>Month 2 💖</p></div>
+      <div><img src="images/month3.jpg" onclick="openLightbox(2)"><p>Month 3 ✨</p></div>
+      <div><img src="images/month4.jpg" onclick="openLightbox(3)"><p>Month 4 🌸</p></div>
+      <div><img src="images/month5.jpg" onclick="openLightbox(4)"><p>Month 5 💕</p></div>
+      <div><img src="images/month6.jpg" onclick="openLightbox(5)"><p>Month 6 🌹</p></div>
+      <div><img src="images/month7.jpg" onclick="openLightbox(6)"><p>Month 7 ❤️</p></div>
+      <div><img src="images/month8.jpg" onclick="openLightbox(7)"><p>Month 8 💞</p></div>
+    </div>
+    <!-- Navigation buttons -->
+    <button onclick="go('countdown')">Next ➤</button>
+    <button onclick="go('s2')">⬅ Back</button>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <div class="card">
+    <h2>Countdown to Our 1 Year of Love 💖</h2>
+    <p id="timer" style="font-size:1.5rem; margin:20px 0;"></p>
+    <button onclick="go('letters')">Next ➤</button>
+    <button onclick="go('s3')">⬅ Back</button>
+  </div>
+</section>
+
+<!-- ANIMATED LETTERS -->
+<section id="letters">
+  <div class="card">
+    <h2>Special Message 💕</h2>
+    <div id="loveMessage" style="font-size:2rem; margin:20px 0; color:#ff5f9e;"></div>
+    <button onclick="go('final')">Next ➤</button>
+    <button onclick="go('countdown')">⬅ Back</button>
+  </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+<section id="final">
+  <div class="card">
+    <h1>Forever & Always 🌸</h1>
+    <p>Thank you for being with me in every situation. Here’s to many more memories together 💖</p>
+    <button onclick="go('letters')">⬅ Back</button>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <span id="prev" onclick="change(-1)">‹</span>
+  <img id="lbImg">
+  <span id="next" onclick="change(1)">›</span>
+  <span id="close" onclick="closeLightbox()">×</span>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="audio/ishqwala.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const PASSWORD="05052025";
+const images=[...Array(8)].map((_,i)=>`images/month${i+1}.jpg`);
+let index=0,zoom=1,slide;
+
+/* Navigation */
+function go(id){
+  document.querySelectorAll("section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="flex";
+  if(id === "s2"){ showFireworks(); }
+  if(id === "letters"){ showLoveMessage(); }
+}
+
+function startMusic(p){ 
+  if(p) {
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.play().catch(err=>console.log(err));
+  }
+  go("lock"); 
+}
+
+function unlock(){
+  pass.value===PASSWORD ? go("s2") : err.innerText="Wrong password but I love you more 🌸";
+}
+
+/* LIGHTBOX */
+function openLightbox(i){
+  index=i;
+  lbImg.src=images[index];
+  lightbox.style.display="flex";
+  zoom=1;
+  startSlide();
+}
+function closeLightbox(){
+  lightbox.style.display="none";
+  clearInterval(slide);
+}
+function change(d){
+  index=(index+d+images.length)%images.length;
+  lbImg.src=images[index];
+}
+function startSlide(){
+  slide=setInterval(()=>change(1),3000);
+}
+
+/* Zoom */
+lbImg.addEventListener("wheel",e=>{
+  e.preventDefault();
+  zoom+=e.deltaY*-0.001;
+  zoom=Math.min(Math.max(1,zoom),3);
+  lbImg.style.transform=`scale(${zoom})`;
+});
+
+/* Swipe */
+let startX=0;
+lightbox.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+lightbox.addEventListener("touchend",e=>{
+  let dx=e.changedTouches[0].clientX-startX;
+  if(dx>50) change(-1);
+  if(dx<-50) change(1);
+});
+
+/* COUNTDOWN (to 5 May 2026) */
+const targetDate = new Date(2026,4,5,0,0,0); // Month is 0-indexed, so 4 = May
+function updateCountdown(){
+  const now = new Date();
+  const diff = targetDate - now;
+  if(diff <= 0){
+    document.getElementById("timer").innerText = "Today is our 1 Year of Love! 💖";
+    clearInterval(countdownInterval);
+    return;
+  }
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff / (1000*60*60)) % 24);
+  const minutes = Math.floor((diff / (1000*60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  document.getElementById("timer").innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+const countdownInterval = setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* Fireworks Animation */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function createFirework(x, y) {
+  const count = 100;
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: x,
+      y: y,
+      angle: random(0, Math.PI * 2),
+      speed: random(2, 8),
+      radius: random(2, 4),
+      life: random(50, 100),
+      color: `hsl(${random(0,360)},100%,50%)`
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.x += Math.cos(p.angle) * p.speed;
+    p.y += Math.sin(p.angle) * p.speed;
+    p.life--;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+function showFireworks() {
+  const x = canvas.width / 2;
+  const y = canvas.height / 2;
+  createFirework(x, y);
+  setTimeout(()=>createFirework(x, y), 500);
+  setTimeout(()=>createFirework(x, y), 1000);
+  setTimeout(()=>createFirework(x, y), 1500);
+}
+
+/* Animate "I ❤️ Love ❤️ You ❤️ Arjun" one letter at a time */
+function showLoveMessage() {
+  const text = "I Love You Arjun ❤️";
+  const container = document.getElementById("loveMessage");
+  container.innerHTML = "";
+  [...text].forEach((char, i) => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.className = "love-letter";
+    span.style.animationDelay = `${i * 0.3}s`;
+    container.appendChild(span);
+  });
+}
+</script>
+
+</body>
+</html>
