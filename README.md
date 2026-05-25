@@ -1,36 +1,36 @@
-🌷 8 Months of Love 💖
+ 8 Months of Love 
 
-A small digital surprise made with love ❤️
+A small digital surprise made with love 
 
 This is a romantic interactive website celebrating 8 beautiful months together — filled with flowers, memories, music, fireworks, and a countdown to our 1-year milestone.
 
 Made with pure HTML, CSS & JavaScript ✨
 
-💕 What This Website Includes
+ What This Website Includes
 
-🌸 Floating animated flowers
-🎶 Optional background music
-🔐 Password-protected entry
-📸 8-Month photo gallery with lightbox
-🎆 Fireworks celebration animation
-⏳ Live countdown to 1-year anniversary
-💌 Animated love message (letter-by-letter effect)
-❤️ Final heartfelt message
+ Floating animated flowers
+ Optional background music
+ Password-protected entry
+ 8-Month photo gallery with lightbox
+ Fireworks celebration animation
+ Live countdown to 1-year anniversary
+ Animated love message (letter-by-letter effect)
+ Final heartfelt message
 
-🌟 Features
-🔐 Private Access
+ Features
+ Private Access
 
 Password protection before entering
 
 Only special person allowed 💖
 
-🎶 Background Music
+ Background Music
 
 User can choose whether to play music
 
 Looped romantic background audio
 
-📸 Interactive Photo Gallery
+ Interactive Photo Gallery
 
 8 months of memories
 
@@ -44,7 +44,7 @@ Zoom using mouse scroll
 
 Previous/Next navigation
 
-⏳ Live Countdown Timer
+ Live Countdown Timer
 
 Counts down to:
 
@@ -61,7 +61,7 @@ Minutes
 
 Seconds
 
-🎆 Fireworks Animation
+ Fireworks Animation
 
 Triggered when entering main page
 
@@ -69,15 +69,9 @@ Canvas-based particle animation
 
 Colorful celebratory effect
 
-💌 Animated Love Message
+ Animated Love Message
 
-Displays:
-
-I Love You Arjun ❤️
-
-Letters appear one-by-one with a soft pop animation 💕
-
-🌸 Aesthetic Design
+ Aesthetic Design
 
 Glassmorphism card UI
 
@@ -89,7 +83,7 @@ Smooth transitions
 
 Mobile responsive layout
 
-🛠 Technologies Used
+ Technologies Used
 
 HTML5
 
@@ -101,7 +95,7 @@ Canvas API (Fireworks)
 
 Google Fonts
 
-No frameworks. No libraries. Just pure love and code 💖
+No frameworks. No libraries. Just pure love and code 
 
  How to Use
 
@@ -128,9 +122,9 @@ Open:
 
 index.html
 
-That’s it 💕
+That’s it 
 
-📂 Project Structure
+Project Structure
 8-Months-of-Love/
 │
 ├── index.html
@@ -141,7 +135,7 @@ That’s it 💕
 ├── audio/
 │   └── ishqwala.mp3
 
-💖 Special Moments Flow
+Special Moments Flow
 
 1️ Disclaimer
 2️ Music choice
@@ -152,14 +146,14 @@ That’s it 💕
 7️ Love message animation
 8️ Final forever promise
 
-🌸 Why This Exists
+ Why This Exists
 
 Because sometimes:
 
 Words are not enough…
-So we write them in code instead 💖
+So we write them in code instead 
 
-💌 Final Note
+Final Note
 
 This website is not just HTML and JavaScript.
 It’s:
@@ -169,4 +163,4 @@ It’s:
 ✨ Time
 ✨ Love
 
-Forever & Always 🌸❤️
+Forever & Always 
